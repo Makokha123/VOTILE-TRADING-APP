@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIMSCLUB - Premium Trading Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #5c6bc0;
+            --light: #e8eaf6;
+            --dark: #0d1433;
+            --success: #4caf50;
+            --danger: #f44336;
+            --warning: #ff9800;
+            --text: #333;
+            --text-light: #666;
+            --border: #ddd;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(92, 107, 192, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+        
+        .bg-circle:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .bg-circle:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: -50px;
+            animation-delay: 5s;
+        }
+        
+        .bg-circle:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: -50px;
+            left: 20%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+        
+        /* Authentication Screen */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .auth-logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        
+        .auth-logo i {
+            margin-right: 10px;
+            font-size: 36px;
+        }
+        
+        .auth-subtitle {
+            color: var(--text-light);
+            font-size: 16px;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            overflow: hidden;
+            background-color: var(--light);
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .auth-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .auth-form {
+            display: none;
+        }
+        
+        .auth-form.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(92, 107, 192, 0.2);
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .auth-divider {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            color: var(--text-light);
+        }
+        
+        .auth-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: var(--border);
+            z-index: 1;
+        }
+        
+        .auth-divider span {
+            background-color: white;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .social-auth {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        
+        .social-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .social-btn i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+        
+        /* Main App Container - Hidden Initially */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+        }
+        
+        /* Header Styles */
+        header {
+            background: rgba(26, 35, 126, 0.9);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .logout-btn {
+            background: none;
+            border: 1px solid white;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            gap: 20px;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            flex: 0 0 250px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .sidebar.collapsed {
+            flex: 0 0 60px;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .toggle-sidebar {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+        
+        .toggle-sidebar:hover {
+            color: var(--primary);
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 10px 0;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+        
+        .sidebar-menu li:hover, .sidebar-menu li.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+        
+        .sidebar-menu li i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .sidebar.collapsed .menu-text {
+            display: none;
+        }
+        
+        .sidebar.collapsed .sidebar-title {
+            display: none;
+        }
+        
+        .sidebar.collapsed .sidebar-menu li {
+            justify-content: center;
+            padding: 15px 0;
+        }
+        
+        .sidebar.collapsed .sidebar-menu li i {
+            margin-right: 0;
+            font-size: 20px;
+        }
+        
+        /* Content Area Styles */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        /* Bank Cards */
+        .bank-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .bank-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .bank-balance {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        /* Crypto Tickers */
+        .crypto-tickers {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .crypto-item {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f4ff, #e3f2fd);
+            padding: 12px 15px;
+            border-radius: 8px;
+            min-width: 150px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .crypto-symbol {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .crypto-price {
+            font-weight: 700;
+        }
+        
+        .crypto-change {
+            margin-left: auto;
+            font-weight: 600;
+        }
+        
+        .positive {
+            color: var(--success);
+        }
+        
+        .negative {
+            color: var(--danger);
+        }
+        
+        /* News Section */
+        .news-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .news-item:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+            padding-left: 10px;
+            border-radius: 4px;
+        }
+        
+        .news-item:last-child {
+            border-bottom: none;
+        }
+        
+        .news-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .news-meta {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+        
+        /* Stats Cards */
+        .stats-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            flex: 1;
+            text-align: center;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #f0f4ff, #e3f2fd);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .crypto-tickers {
+                justify-content: center;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .sidebar {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 250px;
+                height: calc(100vh - 70px);
+                z-index: 99;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.active {
+                left: 0;
+            }
+            
+            .sidebar.collapsed {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <!-- Authentication Screen -->
+    <div class="auth-container" id="authScreen">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-coins"></i>
+                    KIMSCLUB
+                </div>
+                <div class="auth-subtitle">Premium Trading Platform</div>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Sign In</div>
+                <div class="auth-tab" data-tab="signup">Sign Up</div>
+            </div>
+            
+            <div class="auth-form active" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password">
+                </div>
+                
+                <button class="btn btn-primary" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+                
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="social-auth">
+                    <button class="social-btn">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="signupForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-control" placeholder="Enter your email">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" placeholder="Create a password">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm your password">
+                </div>
+                
+                <button class="btn btn-primary" id="signupBtn">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application - Hidden Initially -->
+    <div class="app-container" id="appScreen">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <i class="fas fa-coins"></i>
+                    <span>KIMSCLUB</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">JD</div>
+                    <button class="logout-btn" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="sidebar-title">Dashboard</div>
+                    <button class="toggle-sidebar" id="toggleSidebar">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="active" data-target="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span class="menu-text">Dashboard</span>
+                    </li>
+                    <li data-target="usa-bank">
+                        <i class="fas fa-university"></i>
+                        <span class="menu-text">USA BANK LOGS</span>
+                    </li>
+                    <li data-target="canadian-logs">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span class="menu-text">CANADIAN LOGS</span>
+                    </li>
+                    <li data-target="paypal-cashapp">
+                        <i class="fab fa-paypal"></i>
+                        <span class="menu-text">PAYPAL_CASHAPP</span>
+                    </li>
+                    <li data-target="verified-account">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="menu-text">VERIFIED_ACCOUNT</span>
+                    </li>
+                    <li data-target="shopwithscript">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="menu-text">Shopwithscript</span>
+                    </li>
+                    <li data-target="clone-cards">
+                        <i class="fas fa-credit-card"></i>
+                        <span class="menu-text">CloneCards</span>
+                    </li>
+                    <li data-target="burners">
+                        <i class="fas fa-fire"></i>
+                        <span class="menu-text">Burners</span>
+                    </li>
+                    <li data-target="non-vbv">
+                        <i class="fas fa-shield-alt"></i>
+                        <span class="menu-text">Buy non vbv cards</span>
+                    </li>
+                    <li data-target="dumps">
+                        <i class="fas fa-database"></i>
+                        <span class="menu-text">Dumps</span>
+                    </li>
+                    <li data-target="credit-debit">
+                        <i class="fas fa-credit-card"></i>
+                        <span class="menu-text">Credit/Debit Cards</span>
+                    </li>
+                    <li data-target="softwares">
+                        <i class="fas fa-code"></i>
+                        <span class="menu-text">SOFTWARES</span>
+                    </li>
+                    <li data-target="ssn-fullz">
+                        <i class="fas fa-id-card"></i>
+                        <span class="menu-text">SSN-FULLZ</span>
+                    </li>
+                    <li data-target="carded-gift">
+                        <i class="fas fa-gift"></i>
+                        <span class="menu-text">CARDED-GIFT</span>
+                    </li>
+                    <li data-target="account-tools">
+                        <i class="fas fa-tools"></i>
+                        <span class="menu-text">ACCOUNT & TOOLS</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Content -->
+                <div id="dashboard" class="content-section active">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">News Updates</h2>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-title">WoodForest Bank</div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-title">Citi Bank</div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-title">Wells Fargo Bank</div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-title">Chase Bank</div>
+                        </div>
+                        <div class="news-item">
+                            <div class="news-title">Scotia Bank</div>
+                            <div class="news-meta">Someone from Texas recently purchased Chase Log</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Chase Bank</h2>
+                                <span class="bank-balance">$0.00</span>
+                            </div>
+                            <div class="bank-card">
+                                <div class="bank-name">Scotia Bank</div>
+                            </div>
+                            <div class="card-title" style="margin-top: 15px;">Professional Tips</div>
+                            <p style="margin-top: 10px; color: var(--text-light);">
+                                Welcome to our premium trading platform. We've been serving clients since 2017...
+                            </p>
+                            
+                            <div class="stats-container">
+                                <div class="stat-card">
+                                    <div class="stat-value">8+</div>
+                                    <div class="stat-label">Years Experience</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-value">99.9%</div>
+                                    <div class="stat-label">Uptime</div>
+                                </div>
+                            </div>
+                            
+                            <div class="news-meta" style="margin-top: 15px;">
+                                Someone from Texas recently purchased Chase Log
+                            </div>
+                            
+                            <div class="crypto-tickers">
+                                <div class="crypto-item">
+                                    <span class="crypto-symbol">LINK</span>
+                                    <span class="crypto-price">$21.45</span>
+                                    <span class="crypto-change negative">-7.19%</span>
+                                </div>
+                                <div class="crypto-item">
+                                    <span class="crypto-symbol">LTC</span>
+                                    <span class="crypto-price">$105.85</span>
+                                    <span class="crypto-change negative">-8.07%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <h2 class="card-title">Featured Premium</h2>
+                                <span class="bank-balance">$0.00</span>
+                            </div>
+                            
+                            <div class="bank-card">
+                                <div class="bank-name">HUNTINGTON Bank</div>
+                                <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                                    <div>
+                                        <div style="font-size: 24px; font-weight: 700;">$5,500</div>
+                                        <div style="font-size: 16px;">$150</div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="background-color: var(--success); padding: 3px 8px; border-radius: 4px; font-size: 12px; display: inline-block;">Verified</div>
+                                        <div style="font-size: 12px; margin-top: 5px;">48h Support</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 15px;">
+                                Purchase Now
+                            </button>
+                            
+                            <div class="card-title" style="margin-top: 20px;">Terms & Compliance</div>
+                            
+                            <div class="news-meta" style="margin-top: 15px;">
+                                Someone from Texas recently purchased Chase Log
+                            </div>
+                            
+                            <div class="crypto-tickers">
+                                <div class="crypto-item">
+                                    <span class="crypto-symbol">XLM</span>
+                                    <span class="crypto-price">$0.37</span>
+                                    <span class="crypto-change negative">-4.40%</span>
+                                </div>
+                                <div class="crypto-item">
+                                    <span class="crypto-symbol">ALGO</span>
+                                    <span class="crypto-price">$0.21</span>
+                                    <span class="crypto-change negative">-8.75%</span>
+                                </div>
+                                <div class="crypto-item">
+                                    <span class="crypto-symbol">BTC</span>
+                                    <span class="crypto-price">$12,666</span>
+                                    <span class="crypto-change negative">-2.42%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Terms & Compliance Content -->
+                <div id="terms" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Terms & Compliance</h2>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Account Activation</h3>
+                            <p>Minimum deposit of $10 required for first-time account activation</p>
+                        </div>
+                        
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Security Policy</h3>
+                            <p>We maintain strict security protocols and are not responsible for misuse</p>
+                        </div>
+                        
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Bonus Program</h3>
+                            <p>Receive 20% bonus on every $500+ deposit to your account</p>
+                        </div>
+                        
+                        <div class="news-meta" style="margin-top: 15px;">
+                            Someone from Texas recently purchased Chase Log
+                        </div>
+                        
+                        <div class="crypto-tickers">
+                            <div class="crypto-item">
+                                <span class="crypto-symbol">BTC</span>
+                                <span class="crypto-price">$112,666.00</span>
+                                <span class="crypto-change negative">-2.42%</span>
+                            </div>
+                            <div class="crypto-item">
+                                <span class="crypto-symbol">ETH</span>
+                                <span class="crypto-price">$4,178.87</span>
+                                <span class="crypto-change negative">-6.76%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bonus Program Content -->
+                <div id="bonus" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Bonus Program</h2>
+                        </div>
+                        
+                        <p>Receive 20% bonus on every $500+ deposit to your account</p>
+                        
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Privacy Protection</h3>
+                            <p>Account sharing with resellers will result in immediate termination</p>
+                        </div>
+                        
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Account Maintenance</h3>
+                            <p>Inactive accounts are automatically archived after 60 days</p>
+                        </div>
+                        
+                        <hr style="margin: 20px 0; border: none; border-top: 1px solid var(--border);">
+                        
+                        <div style="margin-bottom: 20px;">
+                            <h3>Support Channel</h3>
+                            <p>Report any issues through our support system</p>
+                        </div>
+                        
+                        <div class="news-meta" style="margin-top: 15px;">
+                            Someone from Texas recently purchased Chase Log
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Other content sections would go here -->
+                <div id="usa-bank" class="content-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">USA Bank Logs</h2>
+                        </div>
+                        <p>Content for USA Bank Logs section...</p>
+                    </div>
+                </div>
+                
+                <!-- Add more content sections for other menu items -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const authTabs = document.querySelectorAll('.auth-tab');
+            const authForms = document.querySelectorAll('.auth-form');
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const authScreen = document.getElementById('authScreen');
+            const appScreen = document.getElementById('appScreen');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const menuToggle = document.getElementById('menuToggle');
+            const sidebar = document.getElementById('sidebar');
+            const toggleSidebar = document.getElementById('toggleSidebar');
+            const menuItems = document.querySelectorAll('.sidebar-menu li');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            // Auth tab switching
+            authTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Update active tab
+                    authTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding form
+                    authForms.forEach(form => {
+                        form.classList.remove('active');
+                        if (form.id === targetTab + 'Form') {
+                            form.classList.add('active');
+                        }
+                    });
+                });
+            });
+            
+            // Login functionality
+            loginBtn.addEventListener('click', function() {
+                // In a real app, you would validate credentials here
+                // For demo purposes, we'll just show the app
+                authScreen.style.display = 'none';
+                appScreen.style.display = 'block';
+            });
+            
+            // Signup functionality
+            signupBtn.addEventListener('click', function() {
+                // In a real app, you would create an account here
+                // For demo purposes, we'll just show the app
+                authScreen.style.display = 'none';
+                appScreen.style.display = 'block';
+            });
+            
+            // Logout functionality
+            logoutBtn.addEventListener('click', function() {
+                appScreen.style.display = 'none';
+                authScreen.style.display = 'flex';
+            });
+            
+            // Mobile menu toggle
+            menuToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('active');
+            });
+            
+            // Sidebar collapse/expand
+            toggleSidebar.addEventListener('click', function() {
+                sidebar.classList.toggle('collapsed');
+                const icon = this.querySelector('i');
+                if (sidebar.classList.contains('collapsed')) {
+                    icon.classList.remove('fa-chevron-left');
+                    icon.classList.add('fa-chevron-right');
+                } else {
+                    icon.classList.remove('fa-chevron-right');
+                    icon.classList.add('fa-chevron-left');
+                }
+            });
+            
+            // Menu navigation
+            menuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Update active menu item
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show corresponding content section
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        }
+                    });
+                    
+                    // Close sidebar on mobile after selection
+                    if (window.innerWidth <= 768) {
+                        sidebar.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Simulate cryptocurrency price updates
+            function updateCryptoPrices() {
+                const cryptoItems = document.querySelectorAll('.crypto-item');
+                cryptoItems.forEach(item => {
+                    const priceElement = item.querySelector('.crypto-price');
+                    const changeElement = item.querySelector('.crypto-change');
+                    
+                    if (priceElement && changeElement) {
+                        const currentPrice = parseFloat(priceElement.textContent.replace('$', '').replace(',', ''));
+                        const changePercent = parseFloat(changeElement.textContent.replace('%', ''));
+                        
+                        // Simulate small price fluctuation
+                        const fluctuation = (Math.random() - 0.5) * 2;
+                        const newPrice = currentPrice * (1 + fluctuation / 100);
+                        const newChange = changePercent + fluctuation;
+                        
+                        priceElement.textContent = '$' + newPrice.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                        changeElement.textContent = (newChange > 0 ? '+' : '') + newChange.toFixed(2) + '%';
+                        
+                        // Update color based on change
+                        if (newChange > 0) {
+                            changeElement.classList.remove('negative');
+                            changeElement.classList.add('positive');
+                        } else {
+                            changeElement.classList.remove('positive');
+                            changeElement.classList.add('negative');
+                        }
+                    }
+                });
+            }
+            
+            // Update prices every 10 seconds
+            setInterval(updateCryptoPrices, 10000);
+        });
+    </script>
+</body>
+</html>
